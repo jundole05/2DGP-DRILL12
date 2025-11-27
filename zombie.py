@@ -146,7 +146,9 @@ class Zombie:
         if self.ball_count >= common.boy.ball_count:
             return BehaviorTree.SUCCESS
 
-
+    def if_have_small_ball(self):
+        if self.ball_count < common.boy.ball_count:
+            return BehaviorTree.SUCCESS
 
     def move_to_boy(self, r=0.5):
         # 여기를 채우시오.
