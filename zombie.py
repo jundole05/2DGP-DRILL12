@@ -142,6 +142,11 @@ class Zombie:
             return BehaviorTree.FAIL
         pass
 
+    def if_have_big_ball(self):
+        if self.ball_count >= common.boy.ball_count:
+            return BehaviorTree.SUCCESS
+
+
 
     def move_to_boy(self, r=0.5):
         # 여기를 채우시오.
