@@ -145,10 +145,14 @@ class Zombie:
     def if_have_big_ball(self):
         if self.ball_count >= common.boy.ball_count:
             return BehaviorTree.SUCCESS
+        else :
+            return BehaviorTree.FAIL
 
     def if_have_small_ball(self):
         if self.ball_count < common.boy.ball_count:
             return BehaviorTree.SUCCESS
+        else :
+            return BehaviorTree.FAIL
 
     def dodge_from_boy(self, r = 0.5):
         self.state = 'Walk'
@@ -189,12 +193,20 @@ class Zombie:
 
         c1 = Condition('소년이 근처에 있는가?', self.if_boy_nearby, 7)
         a4 = Action('소년 추적', self.move_to_boy)
-        root = chase_if_boy_nearby = Sequence('소년 추적', c1, a4)
+        chase_if_boy_nearby = Sequence('소년 추적', c1, a4)
 
-        root = chase_or_flee = Selector('추적 또는 배회', chase_if_boy_nearby, wander)
+
 
         a5 = Action('순찰 위치 가져오기', self.get_patrol_location)
         root = patrol = Sequence('순찰', a5, a2)
+
+        a6 = Action('소년에게서 도망치기', self.dodge_from_boy)
+        c2 = Condition('더 큰 공을 가지고 있는가?', self.if_have_big_ball)
+        c3 = Condition('더 작은 공을 가지고 있는가?', self.if_have_small_ball)
+
+        chase_if_boy_nearby = Sequence('소년 추적', c1, c2, a4)
+        dodge_if_boy_nearby = Sequence('도주', c1, c3, a6)
+        root = chase_or_dodge_of_flee = Selector('추적 또는 도주 또는 배회', chase_if_boy_nearby, dodge_if_boy_nearby, wander)
         self.bt = BehaviorTree(root)
         pass
 
