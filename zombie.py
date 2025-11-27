@@ -190,18 +190,12 @@ class Zombie:
         # 여기를 채우시오.
         a1 = Action('목표 지점 설정', self.set_target_location, 1000, 800)
         a2 = Action('목표 지점으로 이동', self.move_to)
-        move_to_target_location = Sequence('지정된 목표 지점으로 이동', a1, a2)
         a3 = Action('랜덤 위치 설정', self.set_random_location)
         wander = Sequence('배회', a3, a2)
 
         c1 = Condition('소년이 근처에 있는가?', self.if_boy_nearby, 7)
         a4 = Action('소년 추적', self.move_to_boy)
-        chase_if_boy_nearby = Sequence('소년 추적', c1, a4)
 
-
-
-        a5 = Action('순찰 위치 가져오기', self.get_patrol_location)
-        root = patrol = Sequence('순찰', a5, a2)
 
         a6 = Action('소년에게서 도망치기', self.dodge_from_boy)
         c2 = Condition('더 큰 공을 가지고 있는가?', self.if_have_big_ball)
