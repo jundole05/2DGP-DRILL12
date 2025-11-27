@@ -150,6 +150,16 @@ class Zombie:
         if self.ball_count < common.boy.ball_count:
             return BehaviorTree.SUCCESS
 
+    def dodge_from_boy(self, r = 0.5):
+        self.state = 'Walk'
+        # boy에게서 멀어지기
+        self.move_little_to(-common.boy.x, -common.boy.y)
+        if not self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, r):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.RUNNING
+        pass
+
     def move_to_boy(self, r=0.5):
         # 여기를 채우시오.
         self.state = 'Walk'
