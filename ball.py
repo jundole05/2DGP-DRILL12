@@ -6,7 +6,7 @@ import random
 class Ball:
     image = None
 
-    def __init__(self, x = None, y = None):
+    def __init__(self, x = None, y = None, velocity = 0):
         if Ball.image == None:
             Ball.image = load_image('ball21x21.png')
         self.x = x if x else random.randint(100, 1180)

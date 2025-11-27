@@ -5,6 +5,7 @@ import game_world
 import game_framework
 
 from ball import Ball
+from behavior_tree import BehaviorTree
 from state_machine import StateMachine
 
 
@@ -109,6 +110,7 @@ class Boy:
                 self.RUN: {space_down: self.RUN, event_stop: self.IDLE}
             }
         )
+
 
 
     def update(self):
