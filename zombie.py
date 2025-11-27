@@ -154,15 +154,18 @@ class Zombie:
         else :
             return BehaviorTree.FAIL
 
-    def dodge_from_boy(self, r = 0.5):
+    def dodge_from_boy(self, r=0.5):
         self.state = 'Walk'
-        # boy에게서 멀어지기
-        self.move_little_to(-common.boy.x, -common.boy.y)
-        if not self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, r):
+        # 소년에게서 멀어지는 방향 계산: 좀비 위치 + (좀비 - 소년) 방향
+        escape_x = self.x + (self.x - common.boy.x)
+        escape_y = self.y + (self.y - common.boy.y)
+        self.move_little_to(escape_x, escape_y)
+
+        # 충분히 멀어졌는지 확인 (7미터 이상 떨어지면 성공)
+        if not self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, 7):
             return BehaviorTree.SUCCESS
         else:
             return BehaviorTree.RUNNING
-        pass
 
     def move_to_boy(self, r=0.5):
         # 여기를 채우시오.
