@@ -210,6 +210,7 @@ class Zombie:
         chase_if_boy_nearby = Sequence('소년 추적', c1, c2, a4)
         dodge_if_boy_nearby = Sequence('도주', c1, c3, a6)
         root = chase_or_dodge_of_flee = Selector('추적 또는 도주 또는 배회', chase_if_boy_nearby, dodge_if_boy_nearby, wander)
+
         self.bt = BehaviorTree(root)
         pass
 
